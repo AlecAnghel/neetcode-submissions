@@ -1,0 +1,17 @@
+class Solution:
+    def characterReplacement(self, s: str, k: int) -> int:
+        count = {}
+        l = 0
+        maxS = 0
+
+        for r in range(len(s)):
+            count[s[r]] = count.get(s[r], 0) + 1
+
+            if (r - l + 1) - max(count.values()) > k:
+                count[s[l]] = count.get(s[l]) - 1
+                l += 1
+
+            length = r - l + 1
+            maxS = max(maxS, length)
+
+        return maxS
